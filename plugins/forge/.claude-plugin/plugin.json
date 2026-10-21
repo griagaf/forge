@@ -1,0 +1,10 @@
+{
+  "name": "forge",
+  "description": "Requirements -> plan with research -> grilled plan -> frozen tests -> code -> critical review with verified findings -> security. Language-, tracker- and project-agnostic; languages come from packs.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Григорий"
+  },
+  "license": "MIT",
+  "keywords": ["workflow", "sdd", "tdd", "code-review", "security", "subagents"]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "forge",
+  "description": "Requirements -> frozen tests -> code -> critical review -> security, for any language, tracker and project. Core plus language packs.",
+  "owner": {
+    "name": "Григорий"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "description": "Language-agnostic core: analyst, planner, critic, test writer, implementer, reviewer, security auditor, verifier and the commands that drive them",
+      "version": "0.1.0",
+      "source": "./plugins/forge"
+    },
+    {
+      "name": "forge-rust",
+      "description": "Rust pack for forge: code style, research, backend, systems/unsafe/FFI, async, security, review checklist, default gates",
+      "version": "0.1.0",
+      "source": "./plugins/forge-rust"
+    },
+    {
+      "name": "forge-vue",
+      "description": "Vue 3 + TypeScript pack for forge: code style, Tauri boundary, security, review checklist, default gates",
+      "version": "0.1.0",
+      "source": "./plugins/forge-vue"
+    },
+    {
+      "name": "forge-cpp",
+      "description": "C++ pack for forge: code style, AI anti-patterns, security, review checklist, default gates",
+      "version": "0.1.0",
+      "source": "./plugins/forge-cpp"
+    }
+  ]
+}
