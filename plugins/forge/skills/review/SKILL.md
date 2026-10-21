@@ -11,17 +11,19 @@ disable-model-invocation: true
 
 ## 1. Target → diff
 
-`W` = `.forge/<YYYY-MM-DD>-review-<slug>`. Resolve the argument:
+`W` = `.forge/<YYYY-MM-DD>-review-<slug>`. Always run `SCRIPT start --work W --allow-dirty`
+first: it creates `W` and excludes `.forge/` from git locally (`.git/info/exclude`), so work
+files never need another location. Then resolve the argument:
 
 | Argument | Diff |
 |---|---|
-| none / `working` | uncommitted changes: `SCRIPT start --work W --allow-dirty`, then `SCRIPT diff --work W --all W/final.diff` |
+| none / `working` | uncommitted changes: `SCRIPT diff --work W --all W/final.diff` |
 | `<rev>` | that commit: `git diff <rev>~1 <rev> > W/final.diff` |
 | `<a>..<b>` | `git diff <a>..<b> > W/final.diff` |
 | `branch:<name>` | `git diff $(git merge-base <default branch> <name>) <name> > W/final.diff` |
 | `pr:<n>` | `gh pr diff <n> > W/final.diff`, plus `gh pr view <n> --json title,body` → `W/task.md` |
 
-Create `W` first (`mkdir -p`). Empty diff → say so and stop. For a revision target the code
+Empty diff → say so and stop. For a revision target the code
 under review must be the checked-out code for reviewers to read context: if it is not, say
 which revision the context comes from.
 

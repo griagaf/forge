@@ -9,7 +9,8 @@ disable-model-invocation: true
 
 `SCRIPT` = `python "${CLAUDE_PLUGIN_ROOT}/scripts/forge.py"`.
 
-1. `W` = `.forge/<YYYY-MM-DD>-audit-<slug>`, `mkdir -p W`.
+1. `W` = `.forge/<YYYY-MM-DD>-audit-<slug>`; `SCRIPT start --work W --allow-dirty` (creates `W`,
+   excludes `.forge/` from git locally).
 2. **Target**:
    - a change (`working`, a revision range, `pr:<n>`): build `W/final.diff` exactly as
      `/forge:review` does; the audit covers what the change introduces or makes reachable;
