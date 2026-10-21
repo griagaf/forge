@@ -1,0 +1,21 @@
+{
+  "name": "forge-vue",
+  "description": "Vue 3 + TypeScript pack for forge: code style, layering, reactivity and lifecycle ownership, Tauri boundary, security, review checklist, default gates",
+  "version": "0.1.0",
+  "author": {
+    "name": "Григорий"
+  },
+  "license": "MIT",
+  "keywords": [
+    "vue",
+    "typescript",
+    "pinia",
+    "tauri",
+    "code-style",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    "forge"
+  ]
+}

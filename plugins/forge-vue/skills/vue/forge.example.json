@@ -1,0 +1,15 @@
+{
+  "packs": [
+    { "skill": "forge-vue:vue", "paths": ["src/**"] }
+  ],
+  "tasks": { "source": "text" },
+  "docs": ["CLAUDE.md", "README.md"],
+  "gates": [
+    { "name": "types", "run": "npx vue-tsc --build --force", "timeout": 600 },
+    { "name": "test", "run": "npx vitest run", "timeout": 900 },
+    { "name": "lint", "run": "npx eslint .", "timeout": 600 },
+    { "name": "format", "run": "npx prettier --check ." }
+  ],
+  "review": { "depth": "standard", "external": [] },
+  "commitPerStage": false
+}
