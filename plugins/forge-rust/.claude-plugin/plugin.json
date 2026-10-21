@@ -1,0 +1,21 @@
+{
+  "name": "forge-rust",
+  "description": "Rust pack for forge: code style, research of existing solutions, backend, systems/unsafe/FFI, async and concurrency, security, review checklist, default gates",
+  "version": "0.1.0",
+  "author": {
+    "name": "Григорий"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rust",
+    "code-style",
+    "unsafe",
+    "ffi",
+    "async",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    "forge"
+  ]
+}

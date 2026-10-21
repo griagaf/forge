@@ -1,0 +1,15 @@
+{
+  "packs": [
+    { "skill": "forge-rust:rust", "paths": ["**/*.rs", "**/Cargo.toml"] }
+  ],
+  "tasks": { "source": "text" },
+  "docs": ["CLAUDE.md", "README.md"],
+  "gates": [
+    { "name": "fmt", "run": "cargo fmt --all --check" },
+    { "name": "clippy", "run": "cargo clippy --workspace --all-targets --all-features -- -D warnings", "timeout": 1800 },
+    { "name": "test", "run": "cargo test --workspace --all-features", "timeout": 1800 },
+    { "name": "deny", "run": "cargo deny check", "timeout": 600 }
+  ],
+  "review": { "depth": "standard", "external": [] },
+  "commitPerStage": false
+}
