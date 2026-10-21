@@ -1,0 +1,45 @@
+{
+  "packs": [
+    {
+      "skill": "forge-cpp:cpp",
+      "paths": [
+        "src/**",
+        "include/**",
+        "tests/**"
+      ]
+    }
+  ],
+  "tasks": {
+    "source": "text"
+  },
+  "docs": [
+    "CLAUDE.md",
+    "docs/code.md"
+  ],
+  "gates": [
+    {
+      "name": "configure",
+      "run": "cmake -S . -B build -G Ninja",
+      "timeout": 300
+    },
+    {
+      "name": "build",
+      "run": "cmake --build build",
+      "timeout": 1800
+    },
+    {
+      "name": "test",
+      "run": "ctest --test-dir build --output-on-failure",
+      "timeout": 900
+    },
+    {
+      "name": "format",
+      "run": "git diff --name-only --diff-filter=d HEAD -- '*.cpp' '*.hpp' '*.h' | xargs -r clang-format --dry-run --Werror"
+    }
+  ],
+  "review": {
+    "depth": "standard",
+    "external": []
+  },
+  "commitPerStage": false
+}

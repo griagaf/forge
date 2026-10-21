@@ -1,0 +1,19 @@
+{
+  "name": "forge-cpp",
+  "description": "C++ pack for forge: code style, ownership and RAII, AI anti-patterns, security, review checklist, default gates",
+  "version": "0.1.0",
+  "author": {
+    "name": "Григорий"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cpp",
+    "c++",
+    "code-style",
+    "security",
+    "review"
+  ],
+  "dependencies": [
+    "forge"
+  ]
+}
