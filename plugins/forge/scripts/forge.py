@@ -96,11 +96,12 @@ def missing_packs(config):
 
 def cmd_config(args):
     if not CONFIG.exists() and not LOCAL_CONFIG.exists():
-        print("VERDICT: NO_CONFIG run /forge:setup")
+        setup = "$forge:setup" if args.codex else "/forge:setup"
+        print(f"VERDICT: NO_CONFIG run {setup}")
         sys.exit(1)
     config = load_config()
     print(json.dumps(config, ensure_ascii=False))
-    missing = missing_packs(config)
+    missing = None if args.codex else missing_packs(config)
     if missing:
         print(f"NOTE: packs not installed: {', '.join(missing)} "
               "(ignore if loaded with --plugin-dir)", file=sys.stderr)
@@ -338,8 +339,9 @@ def main():
     accept.add_argument("--work", required=True)
     accept.set_defaults(handler=cmd_accept)
 
-    sub.add_parser("config", help="merged forge.json + forge.local.json") \
-        .set_defaults(handler=cmd_config)
+    config = sub.add_parser("config", help="merged forge.json + forge.local.json")
+    config.add_argument("--codex", action="store_true", help="resolve pack availability in the Codex session")
+    config.set_defaults(handler=cmd_config)
 
     exclude = sub.add_parser("exclude", help="ignore paths in this clone only")
     exclude.add_argument("paths", nargs="+")
