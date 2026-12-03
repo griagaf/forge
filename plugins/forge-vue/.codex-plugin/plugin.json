@@ -1,0 +1,6 @@
+{
+  "name": "forge-vue",
+  "version": "0.1.0",
+  "description": "Forge vue language pack",
+  "skills": "./skills/"
+}

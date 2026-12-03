@@ -1,0 +1,6 @@
+{
+  "name": "forge-cpp",
+  "version": "0.1.0",
+  "description": "Forge cpp language pack",
+  "skills": "./skills/"
+}

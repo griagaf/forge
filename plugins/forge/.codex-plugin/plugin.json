@@ -1,0 +1,7 @@
+{
+  "name": "forge",
+  "version": "0.1.0",
+  "description": "Forge development workflows for Codex",
+  "skills": "./codex/skills/",
+  "hooks": "./codex/hooks.json"
+}
