@@ -1,0 +1,56 @@
+{
+  "name": "forge",
+  "interface": {
+    "displayName": "Forge"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": {
+        "source": "local",
+        "path": "./plugins/forge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
+    },
+    {
+      "name": "forge-rust",
+      "source": {
+        "source": "local",
+        "path": "./plugins/forge-rust"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
+    },
+    {
+      "name": "forge-vue",
+      "source": {
+        "source": "local",
+        "path": "./plugins/forge-vue"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
+    },
+    {
+      "name": "forge-cpp",
+      "source": {
+        "source": "local",
+        "path": "./plugins/forge-cpp"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
+    }
+  ]
+}

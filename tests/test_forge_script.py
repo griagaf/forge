@@ -93,6 +93,19 @@ def test_guard_blocks_frozen_file_and_allows_others(repo):
     assert run(repo, "guard", stdin=json.dumps(event)).returncode == 0
 
 
+@pytest.mark.parametrize("operation", ["Add File", "Update File", "Delete File", "Move to"])
+def test_codex_patch_guard_checks_all_target_paths(repo, operation):
+    child = repo / "tests"
+    child.mkdir()
+    run(repo, "freeze", "tests/frozen test.py")
+    patch = ("*** Begin Patch\n*** Update File: editable.py\n"
+             f"*** {operation}: frozen test.py\n*** End Patch")
+    event = {"cwd": str(child), "tool_name": "apply_patch", "tool_input": {"command": patch}}
+    assert run(repo, "guard", stdin=json.dumps(event)).returncode == 2
+    event["tool_input"]["command"] = patch.replace("frozen test.py", "other.py")
+    assert run(repo, "guard", stdin=json.dumps(event)).returncode == 0
+
+
 def test_guard_is_silent_without_frozen_list_or_bad_input(repo):
     event = {"cwd": str(repo), "tool_input": {"file_path": "tests/plan.rs"}}
     assert run(repo, "guard", stdin=json.dumps(event)).returncode == 0

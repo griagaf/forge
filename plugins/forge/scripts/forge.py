@@ -96,11 +96,12 @@ def missing_packs(config):
 
 def cmd_config(args):
     if not CONFIG.exists() and not LOCAL_CONFIG.exists():
-        print("VERDICT: NO_CONFIG run /forge:setup")
+        setup = "$forge:setup" if args.codex else "/forge:setup"
+        print(f"VERDICT: NO_CONFIG run {setup}")
         sys.exit(1)
     config = load_config()
     print(json.dumps(config, ensure_ascii=False))
-    missing = missing_packs(config)
+    missing = None if args.codex else missing_packs(config)
     if missing:
         print(f"NOTE: packs not installed: {', '.join(missing)} "
               "(ignore if loaded with --plugin-dir)", file=sys.stderr)
@@ -264,17 +265,26 @@ def cmd_guard(args):
         event = json.load(sys.stdin)
     except json.JSONDecodeError:
         return
-    project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ".")
+    cwd = Path(event.get("cwd") or ".").resolve()
+    tool_input = event.get("tool_input", {})
+    if event.get("tool_name") == "apply_patch":
+        project = cwd
+        while not (project / FROZEN).exists() and not (project / ".git").exists():
+            if project == project.parent:
+                return
+            project = project.parent
+        targets = re.findall(r"^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$",
+                             tool_input.get("command", "").replace("\r\n", "\n"), re.MULTILINE)
+        paths = [cwd / target.strip() for target in targets]
+    else:
+        project = Path(os.environ.get("CLAUDE_PROJECT_DIR") or cwd)
+        target = tool_input.get("file_path") or tool_input.get("notebook_path")
+        paths = [project / target] if target else []
     frozen_list = project / FROZEN
     if not frozen_list.exists():
         return
-    tool_input = event.get("tool_input", {})
-    target = tool_input.get("file_path") or tool_input.get("notebook_path")
-    if not target:
-        return
-    target_path = Path(target) if Path(target).is_absolute() else project / target
     for line in frozen_list.read_text(encoding="utf-8").splitlines():
-        if line.strip() and same_file(project / line.strip(), target_path):
+        if line.strip() and any(same_file(project / line.strip(), path) for path in paths):
             print(f"forge: {line.strip()} is frozen - tests are read-only while the stage is "
                   "implemented. If the test contradicts the spec, reply VERDICT: TEST_DISPUTE.",
                   file=sys.stderr)
@@ -338,8 +348,9 @@ def main():
     accept.add_argument("--work", required=True)
     accept.set_defaults(handler=cmd_accept)
 
-    sub.add_parser("config", help="merged forge.json + forge.local.json") \
-        .set_defaults(handler=cmd_config)
+    config = sub.add_parser("config", help="merged forge.json + forge.local.json")
+    config.add_argument("--codex", action="store_true", help="resolve pack availability in the Codex session")
+    config.set_defaults(handler=cmd_config)
 
     exclude = sub.add_parser("exclude", help="ignore paths in this clone only")
     exclude.add_argument("paths", nargs="+")

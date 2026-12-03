@@ -1,0 +1,6 @@
+{
+  "name": "forge-rust",
+  "version": "0.1.0",
+  "description": "Forge rust language pack",
+  "skills": "./skills/"
+}
